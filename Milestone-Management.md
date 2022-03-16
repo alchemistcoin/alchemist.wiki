@@ -24,3 +24,10 @@ builder can claim amount as it vests only if the milestone has been marked a suc
 claimable = initialAmount * elapsed%
 where,
 elapsed% = (now - lastClaim) / duration
+
+## Steps to operate
+1. Deploy MilestoneManager
+2. Deploy MilestoneV1
+3. Send MIST to MilestoneManager
+4. Allocate MIST to builder through MilestoneV1 
+
