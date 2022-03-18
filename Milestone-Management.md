@@ -32,5 +32,5 @@ elapsed% = (now - lastClaim) / duration
 4. Allocate MIST to builder through MilestoneV1 
 ex: ["0xF934Bd5B038B56471C814c0B0CFc1d918F51E63F","0xC5AF0a76086B6C2c75b0E4E557d3CC993D1e5291","2000000000000000000","3000000000000000000",3600]
 
-builder 0xC5AF0a76086B6C2c75b0E4E557d3CC993D1e5291 gets 2 of token 0xF934Bd5B038B56471C814c0B0CFc1d918F51E63F as instantly liquid "cash" and 3 units that would vest over 3600 seconds (aka an hour) once the milestone is market as met.
+for Milestone 0xF934Bd5B038B56471C814c0B0CFc1d918F51E63F, builder 0xC5AF0a76086B6C2c75b0E4E557d3CC993D1e5291 gets 2 of token as instantly liquid "cash" and 3 units that would vest over 3600 seconds (aka an hour) once the milestone is market as met.
 
