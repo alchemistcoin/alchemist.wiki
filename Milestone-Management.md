@@ -1,3 +1,7 @@
+## Original product specification
+https://hackmd.io/@thegostep/S1QPwvk2d
+
+
 ## MilestoneManager
 
 can create a milestone (V1), allocate to a milestone, kick off cliff for a milestone
