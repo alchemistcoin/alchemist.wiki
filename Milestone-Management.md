@@ -25,36 +25,7 @@ unclear what happens if milestone is never reached
 does team lead elect to return the mist?
 example
 
-100 mist / week, 5 team members evenly distributed
-50% in cash, 50% in 100 week timelock
-
-week	activity	cash	milestone 1 lock	milestone 2 lock	unlocked
-0	spec	10	10	0	0
-1	build	10	20	0	0
-2	release	10	29.8	0	0.2
-3	maintain	10	39.7	0	0.3
-4	spec	10	39.6	10	0.4
-
-### interface
-`interface Incentive {`
-
-    `struct Allocation {`
-        `address builder;`
-        `address token;`
-        `uint256 amount;`
-        `uint256 lockshareBPS;`
-        `uint256 milestoneID;`
-    `}`
-
-    `function allocate(Allocation[] memory allocations) public;`
-    
-    `function claim() public;`
-
-    `function startMilestone() public onlyManager returns (uint256 milestoneID);`
-
-    `function endMilestone(uint256 milestoneID, bool success) public onlyManager;`
-`}`
-
+# Contracts
 
 ## MilestoneManager
 
