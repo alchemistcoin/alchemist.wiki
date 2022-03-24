@@ -1,4 +1,4 @@
-# Alchemist builder incentive
+# Alchemist builder incentive (original specs)
 This document outlines proposals to improve incentive alignment between builders and the MIST token.
 
 ## context
