@@ -1,5 +1,59 @@
-## Original product specification
-https://hackmd.io/@thegostep/S1QPwvk2d
+# Alchemist builder incentive
+This document outlines proposals to improve incentive alignment between builders and the MIST token.
+
+## context
+Up to now, builders were provided a weekly MIST stipend to compensate them for engineering time spent building products. While this stipend has historically been very generous, it has not been effective at incentivizing long term product planning and fast iteration.
+
+## design goals
+incentivize long term alignment
+incentivize fast iteration
+minimal managerial overhead
+proposals
+### timelock + milestone cliff
+This approach creates long term alignment by preventing the builders from dumping mist as soon as it is received. Instead, a portion of the mist is placed in a timelock which unlocks over a longer period of time. While each builder has their own timelock, the team follows a collective cliff which enables withdrawing the vested portion of each team member once a pre-defined milestone is achieved. If the milestone is never acheived, the funds for that milestone are never distributed to the builders.
+
+### configuration
+timelock duration
+milestone definition, start, and end
+allocation between cash and timelock
+allocation per builder
+weekly budget
+### pros / cons
+managerial overhead of defining and updating milestones
+might need to have a fixed amount per milestone to encourage speed
+unclear what happens if milestone is never reached
+does team lead elect to return the mist?
+example
+
+100 mist / week, 5 team members evenly distributed
+50% in cash, 50% in 100 week timelock
+
+week	activity	cash	milestone 1 lock	milestone 2 lock	unlocked
+0	spec	10	10	0	0
+1	build	10	20	0	0
+2	release	10	29.8	0	0.2
+3	maintain	10	39.7	0	0.3
+4	spec	10	39.6	10	0.4
+
+### interface
+`interface Incentive {`
+
+    `struct Allocation {`
+        `address builder;`
+        `address token;`
+        `uint256 amount;`
+        `uint256 lockshareBPS;`
+        `uint256 milestoneID;`
+    `}`
+
+    `function allocate(Allocation[] memory allocations) public;`
+    
+    `function claim() public;`
+
+    `function startMilestone() public onlyManager returns (uint256 milestoneID);`
+
+    `function endMilestone(uint256 milestoneID, bool success) public onlyManager;`
+`}`
 
 
 ## MilestoneManager
